@@ -52,9 +52,7 @@ This project estimates crop yield (tonnes per hectare) from growing conditions. 
 pip install -r requirements.txt
 python train_model.py
 streamlit run app.py
-- [x] Data analysis
-- [ ] Model training and comparison
-- [ ] Application
+```
 
 ## Limitations
 The data is synthetic and has no season or year column. Predictions are estimates, not farming advice.
