@@ -35,6 +35,24 @@ This project estimates crop yield (tonnes per hectare) from growing conditions. 
 
 ## Status
 - [x] Data analysis
+- [x] Model training and comparison
+- [x] Application
+
+## Model Performance
+| Model | R² | RMSE | MAE |
+| :--- | :---: | :---: | :---: |
+| **Gradient Boosting** *(Best)* | **0.8003** | **0.3739** | **0.3001** |
+| XGBoost | 0.7978 | 0.3763 | 0.3026 |
+| Linear Regression | 0.7935 | 0.3803 | 0.3052 |
+| Ridge Regression | 0.7935 | 0.3803 | 0.3052 |
+| Random Forest | 0.7817 | 0.3910 | 0.3154 |
+
+## How to Run
+```bash
+pip install -r requirements.txt
+python train_model.py
+streamlit run app.py
+- [x] Data analysis
 - [ ] Model training and comparison
 - [ ] Application
 
