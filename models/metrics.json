@@ -1,0 +1,54 @@
+{
+  "best_model": "Gradient Boosting",
+  "results": [
+    {
+      "model": "Gradient Boosting",
+      "r2": 0.8003,
+      "rmse": 0.3739,
+      "mae": 0.3001,
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__max_depth": 3,
+        "model__n_estimators": 200
+      }
+    },
+    {
+      "model": "XGBoost",
+      "r2": 0.7978,
+      "rmse": 0.3763,
+      "mae": 0.3026,
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__max_depth": 3,
+        "model__n_estimators": 200
+      }
+    },
+    {
+      "model": "Linear Regression",
+      "r2": 0.7935,
+      "rmse": 0.3803,
+      "mae": 0.3052,
+      "best_params": {}
+    },
+    {
+      "model": "Ridge Regression",
+      "r2": 0.7935,
+      "rmse": 0.3803,
+      "mae": 0.3052,
+      "best_params": {
+        "model__alpha": 1.0
+      }
+    },
+    {
+      "model": "Random Forest",
+      "r2": 0.7817,
+      "rmse": 0.391,
+      "mae": 0.3154,
+      "best_params": {
+        "model__max_depth": null,
+        "model__min_samples_split": 2,
+        "model__n_estimators": 200
+      }
+    }
+  ]
+}
