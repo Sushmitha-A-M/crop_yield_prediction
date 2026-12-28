@@ -10,9 +10,37 @@ st.set_page_config(
     layout="centered",
 )
 
+from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import GradientBoostingRegressor
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
 @st.cache_resource
 def load_model():
-    return joblib.load("models/best_model.joblib")
+    df_train = pd.read_csv("crop_yield_clean.csv")
+    cat_cols = ["region", "crop_type"]
+    num_cols = [
+        "rainfall_mm",
+        "temperature_c",
+        "soil_nitrogen",
+        "soil_phosphorus",
+        "soil_potassium",
+        "irrigation_hours_week",
+    ]
+    preprocessor = ColumnTransformer(
+        transformers=[
+            ("cat", OneHotEncoder(handle_unknown="ignore"), cat_cols),
+            ("num", StandardScaler(), num_cols),
+        ]
+    )
+    pipe = Pipeline(
+        steps=[
+            ("preprocessor", preprocessor),
+            ("model", GradientBoostingRegressor(random_state=42)),
+        ]
+    )
+    pipe.fit(df_train[cat_cols + num_cols], df_train["yield_tonnes_hectare"])
+    return pipe
 
 @st.cache_data
 def load_data():
